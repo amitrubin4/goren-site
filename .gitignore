@@ -1,0 +1,8 @@
+# Full-size ImagineArt originals (105MB) — the site uses the compressed files in assets/
+_originals/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

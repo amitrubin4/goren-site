@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גורן — מטבח גלילי</title>
+<meta name="description" content="גורן — מסעדת שף בגליל העליון. מטבח עונתי מהגינה, תנור עצים ויין מקומי.">
+<meta name="theme-color" content="#1f1a15">
+<script>
+  /* Set language + direction before first paint, so English/French never flash Hebrew. */
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang"), s = null;
+    try { s = localStorage.getItem("goren-lang"); } catch (e) {}
+    var l = ["he", "en", "fr"].indexOf(q) > -1 ? q : ["he", "en", "fr"].indexOf(s) > -1 ? s : "he";
+    if (l !== "he") {
+      var h = document.documentElement;
+      h.lang = l; h.dir = "ltr"; h.classList.add("i18n-pending");
+      setTimeout(function () { h.classList.remove("i18n-pending"); }, 2000);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">דלגו לתוכן</a>
+
+<!-- ===== Header ===== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="logo" data-i18n-attr="aria-label:logo.aria" aria-label="גורן — לראש העמוד">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 8c-5 6-5 12 0 24 5-12 5-18 0-24z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 12v18" stroke="currentColor" stroke-width="1"/></svg>
+      <span data-i18n="brand">גורן</span>
+    </a>
+    <nav class="nav__links" data-i18n-attr="aria-label:nav.aria" aria-label="ניווט ראשי">
+      <a href="#story" data-i18n="nav.story">הסיפור</a>
+      <a href="#menu" data-i18n="nav.menu">התפריט</a>
+      <a href="#chef" data-i18n="nav.chef">השף</a>
+      <a href="#spaces" data-i18n="nav.spaces">המקום</a>
+      <a href="#visit" data-i18n="nav.visit">ביקור</a>
+    </nav>
+    <div class="lang" role="group" aria-label="שפה · Language · Langue">
+      <button type="button" data-lang="he" lang="he" aria-label="עברית" aria-pressed="true">עב</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+    </div>
+    <a href="#reserve" class="btn btn--small nav__cta" data-i18n="cta.book">הזמנת שולחן</a>
+    <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav data-i18n-attr="aria-label:drawer.aria" aria-label="ניווט נייד">
+    <a href="#story" data-i18n="nav.story">הסיפור</a>
+    <a href="#menu" data-i18n="nav.menu">התפריט</a>
+    <a href="#chef" data-i18n="nav.chef">השף</a>
+    <a href="#spaces" data-i18n="nav.spaces">המקום</a>
+    <a href="#visit" data-i18n="nav.visit">ביקור</a>
+    <a href="#reserve" class="btn" data-i18n="cta.book">הזמנת שולחן</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero__media">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero.webp">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero__shade"></div>
+  </div>
+  <div class="hero__content">
+    <p class="eyebrow rise" data-i18n="hero.eyebrow">מסעדת שף · הגליל העליון</p>
+    <h1 class="rise" style="--d:.1s" data-i18n="hero.title">ארוחה<br>שמתחילה <em>באדמה</em></h1>
+    <p class="hero__lead rise" style="--d:.2s" data-i18n="hero.lead">מטבח עונתי מהגינה שלנו, תנור עצים שבוער מהבוקר, ויין מהכרם שמעבר לגדר. שולחן אחד ארוך, וכל הזמן שבעולם.</p>
+    <div class="hero__actions rise" style="--d:.3s">
+      <a href="#reserve" class="btn" data-i18n="cta.book">הזמנת שולחן</a>
+      <a href="#menu" class="btn btn--ghost" data-i18n="hero.menuBtn">לתפריט העונתי</a>
+    </div>
+  </div>
+  <ul class="hero__facts">
+    <li data-i18n="facts.open"><span>פתוח</span>ד׳–ש׳ · עד 23:00</li>
+    <li data-i18n="facts.addr"><span>כתובת</span>דרך הכרמים 4, גליל עליון</li>
+    <li><span data-i18n="facts.phone">טלפון</span><a href="tel:+97240000000" dir="ltr">04-000-0000</a></li>
+  </ul>
+  <a href="#story" class="scroll-cue" data-i18n-attr="aria-label:scroll" aria-label="גללו למטה"><span></span></a>
+</section>
+
+<!-- ===== Story ===== -->
+<section class="story section" id="story">
+  <div class="container story__grid">
+    <figure class="story__img reveal">
+      <img src="assets/produce.webp" data-i18n-attr="alt:story.alt" alt="ארטישוקים, עגבניות, תאנים, זעתר, זיתים ולחם מחמצת על שולחן עץ" loading="lazy" width="1200" height="1490">
+      <figcaption data-i18n="story.cap">הקטיף של הבוקר, מוכן למטבח</figcaption>
+    </figure>
+    <div class="story__text">
+      <p class="eyebrow reveal" data-i18n="story.eyebrow">הסיפור שלנו</p>
+      <h2 class="reveal" data-i18n="story.title">מה שגדל כאן,<br>מגיע לצלחת.</h2>
+      <p class="reveal" data-i18n="story.p1">גורן נולדה בבית אבן ישן על צלע הגבעה, שהיה פעם גורן של הכפר. מה שהתחיל כגינת ירק קטנה ליד המטבח הפך עם השנים לשנים־עשר דונם של ירקות, עשבי תיבול, עצי זית וכרם צעיר.</p>
+      <p class="reveal" data-i18n="story.p2">התפריט משתנה עם מה שהאדמה נותנת. בחורף זה ארטישוק, חוביזה ושורשים. בקיץ עגבניות, תאנים וענבים. מה שאנחנו לא מגדלים בעצמנו מגיע מחקלאים, רועים ויוצרים שגרים במרחק נסיעה קצרה.</p>
+      <dl class="stats reveal">
+        <div><dt data-count="12">0</dt><dd data-i18n="stats.d1">דונם גינה וכרם</dd></div>
+        <div><dt data-count="40" data-suffix=" ק״מ" data-i18n-attr="data-suffix:stats.s2">0</dt><dd data-i18n="stats.d2">רדיוס הספקים שלנו</dd></div>
+        <div><dt data-count="1" data-suffix=" שולחן" data-i18n-attr="data-suffix:stats.s3">0</dt><dd data-i18n="stats.d3">ארוך, לכל הסועדים</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Menu ===== -->
+<section class="menu section" id="menu">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow reveal" data-i18n="menu.eyebrow">תפריט חורף</p>
+      <h2 class="reveal" data-i18n="menu.title">העונה על השולחן</h2>
+      <p class="section__sub reveal" data-i18n="menu.sub">מנות שמשתנות כמעט מדי שבוע. הנה כמה מהאהובות של החורף הזה.</p>
+    </header>
+
+    <div class="dishes">
+      <article class="dish reveal">
+        <div class="dish__img"><img src="assets/dish-eggplant.webp" data-i18n-attr="alt:d1.alt" alt="חציל שרוף עם טחינה, רימון ועשבים" loading="lazy" width="1200" height="1490"></div>
+        <div class="dish__body"><h3 data-i18n="d1.name">חציל על האש</h3><p data-i18n="d1.desc">טחינה גולמית, רימון, שמן זית מהמסיק שלנו</p><span class="price">58</span></div>
+      </article>
+      <article class="dish reveal" style="--d:.08s">
+        <div class="dish__img"><img src="assets/dish-salad.webp" data-i18n-attr="alt:d2.alt" alt="סלט עגבניות שרי, תאנים ולבנה" loading="lazy" width="1200" height="1490"></div>
+        <div class="dish__body"><h3 data-i18n="d2.name">עגבניות ותאנים</h3><p data-i18n="d2.desc">לבנה של עיזים, עשבי בר, גרעינים קלויים</p><span class="price">54</span></div>
+      </article>
+      <article class="dish reveal" style="--d:.16s">
+        <div class="dish__img"><img src="assets/dish-lamb.webp" data-i18n-attr="alt:d3.alt" alt="כתף טלה צלויה עם פריקה מעושנת ושאלוטים" loading="lazy" width="1200" height="1490"></div>
+        <div class="dish__body"><h3 data-i18n="d3.name">כתף טלה בתנור העצים</h3><p data-i18n="d3.desc">12 שעות בתנור, פריקה מעושנת, שאלוט וזעתר</p><span class="price">142</span></div>
+      </article>
+      <article class="dish reveal" style="--d:.24s">
+        <div class="dish__img"><img src="assets/dish-dessert.webp" data-i18n-attr="alt:d4.alt" alt="עוגת סולת עם סירופ מי זהר וגלידת חלב עיזים" loading="lazy" width="1200" height="1490"></div>
+        <div class="dish__body"><h3 data-i18n="d4.name">עוגת סולת חמה</h3><p data-i18n="d4.desc">סירופ מי זהר, גלידת חלב עיזים, פיסטוק</p><span class="price">46</span></div>
+      </article>
+    </div>
+
+    <div class="carte reveal">
+      <div class="tabs" role="tablist" data-i18n-attr="aria-label:tabs.aria" aria-label="קטגוריות בתפריט">
+        <button role="tab" aria-selected="true" aria-controls="tab-start" id="t-start" data-i18n="tabs.start">ראשונות</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-main" id="t-main" tabindex="-1" data-i18n="tabs.main">עיקריות</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-sweet" id="t-sweet" tabindex="-1" data-i18n="tabs.sweet">קינוחים</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-wine" id="t-wine" tabindex="-1" data-i18n="tabs.wine">יין</button>
+        <span class="tabs__ink" aria-hidden="true"></span>
+      </div>
+
+      <div class="panel" role="tabpanel" id="tab-start" aria-labelledby="t-start">
+        <ul class="items">
+          <li><div><h4 data-i18n="s1.name">לחם מחמצת מהתנור</h4><p data-i18n="s1.desc">חמאה מעושנת, מלח ים, שמן זית</p></div><span>28</span></li>
+          <li><div><h4 data-i18n="d1.name">חציל על האש</h4><p data-i18n="s2.desc">טחינה גולמית, רימון, שמן זית</p></div><span>58</span></li>
+          <li><div><h4 data-i18n="d2.name">עגבניות ותאנים</h4><p data-i18n="s3.desc">לבנה של עיזים, עשבי בר</p></div><span>54</span></li>
+          <li><div><h4 data-i18n="s4.name">ארטישוק צלוי</h4><p data-i18n="s4.desc">לימון כבוש, שום קונפי, פרורי לחם</p></div><span>62</span></li>
+          <li><div><h4 data-i18n="s5.name">סשימי דג ים</h4><p data-i18n="s5.desc">חמוציות מהגינה, שמן ירוק, צ׳ילי</p></div><span>68</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="tab-main" aria-labelledby="t-main" hidden>
+        <ul class="items">
+          <li><div><h4 data-i18n="d3.name">כתף טלה בתנור העצים</h4><p data-i18n="m1.desc">פריקה מעושנת, שאלוט, זעתר</p></div><span>142</span></li>
+          <li><div><h4 data-i18n="m2.name">דג השוק על הגחלים</h4><p data-i18n="m2.desc">שורשים צלויים, חמאת עשבים</p></div><span>128</span></li>
+          <li><div><h4 data-i18n="m3.name">פרגית בתנור</h4><p data-i18n="m3.desc">ענבים, ורדים מיובשים, קוסקוס יד</p></div><span>98</span></li>
+          <li><div><h4 data-i18n="m4.name">ניוקי דלעת</h4><p data-i18n="m4.desc">מרווה, אגוזים, גבינת צאן מיושנת</p></div><span>88</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="tab-sweet" aria-labelledby="t-sweet" hidden>
+        <ul class="items">
+          <li><div><h4 data-i18n="d4.name">עוגת סולת חמה</h4><p data-i18n="w1.desc">מי זהר, גלידת חלב עיזים, פיסטוק</p></div><span>46</span></li>
+          <li><div><h4 data-i18n="w2.name">תאנים בדבש</h4><p data-i18n="w2.desc">יוגורט כבשים, טימין, שקדים</p></div><span>42</span></li>
+          <li><div><h4 data-i18n="w3.name">שוקולד ושמן זית</h4><p data-i18n="w3.desc">מלח ים, קרם פרש, פירות הדר</p></div><span>48</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="tab-wine" aria-labelledby="t-wine" hidden>
+        <ul class="items">
+          <li><div><h4 data-i18n="v1.name">לבן מהכרם · 2025</h4><p data-i18n="v1.desc">רוסאן ויוגנייה, מינרלי ורענן</p></div><span>42 / 180</span></li>
+          <li><div><h4 data-i18n="v2.name">רוזה · 2025</h4><p data-i18n="v2.desc">גרנאש, תות שדה ופרחים</p></div><span>40 / 170</span></li>
+          <li><div><h4 data-i18n="v3.name">אדום מהמרתף · 2023</h4><p data-i18n="v3.desc">קריניאן מגפנים ותיקות, תבלינים ופרי כהה</p></div><span>48 / 220</span></li>
+        </ul>
+      </div>
+      <p class="carte__note" data-i18n="carte.note">המחירים בשקלים. אנחנו מתאימים מנות לצמחונים, טבעונים ולרגישויות. ספרו לנו כשאתם מזמינים.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Parallax quote ===== -->
+<section class="quote" data-i18n-attr="aria-label:quote.aria" aria-label="הפילוסופיה שלנו">
+  <div class="quote__bg" style="background-image:url('assets/garden.webp')"></div>
+  <blockquote class="reveal">
+    <p data-i18n="quote.text">״אנחנו לא מחליטים מה לבשל.<br>הגינה מחליטה. אנחנו רק מקשיבים.״</p>
+    <cite data-i18n="quote.cite">מתוך המטבח של גורן</cite>
+  </blockquote>
+</section>
+
+<!-- ===== Chef ===== -->
+<section class="chef section" id="chef">
+  <div class="container chef__grid">
+    <div class="chef__text">
+      <p class="eyebrow reveal" data-i18n="chef.eyebrow">השף</p>
+      <h2 class="reveal" data-i18n="chef.name">יואב שחר</h2>
+      <p class="reveal" data-i18n="chef.p1">אחרי עשור במטבחים בתל אביב, בליון ובסן סבסטיאן, יואב חזר לגליל עם שאלה אחת: איך נראה מטבח שמתחיל בגינה ולא בספק?</p>
+      <p class="reveal" data-i18n="chef.p2">התשובה היא גורן. תנור העצים בוער מהבוקר, הלחם מתפח לאורך הלילה, והתפריט נכתב כל יום מחדש על לוח גיר, לפי מה שנקטף בבוקר.</p>
+      <p class="signature reveal" data-i18n="chef.name">יואב שחר</p>
+    </div>
+    <figure class="chef__img reveal">
+      <img src="assets/chef.webp" data-i18n-attr="alt:chef.alt" alt="השף יואב שחר במטבח האבן, עם תנור העצים מאחוריו" loading="lazy" width="1200" height="1490">
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Spaces / Gallery ===== -->
+<section class="spaces section" id="spaces">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow reveal" data-i18n="spaces.eyebrow">המקום</p>
+      <h2 class="reveal" data-i18n="spaces.title">שלושה חללים, אווירה אחת</h2>
+    </header>
+    <div class="gallery">
+      <button class="g g--wide reveal" data-full="assets/interior.webp" data-cap="אולם האבן · 40 סועדים סביב תנור העצים" data-i18n-attr="data-cap:g1.cap">
+        <img src="assets/interior.webp" data-i18n-attr="alt:g1.alt" alt="אולם האבן עם קשתות ותנור עצים" loading="lazy" width="2400" height="1340">
+        <span class="g__cap" data-i18n="g1.label"><strong>אולם האבן</strong>40 סועדים סביב תנור העצים</span>
+      </button>
+      <button class="g reveal" style="--d:.08s" data-full="assets/hero.webp" data-cap="המרפסת · שולחן אחד ארוך מול השקיעה" data-i18n-attr="data-cap:g2.cap">
+        <img src="assets/hero.webp" data-i18n-attr="alt:g2.alt" alt="מרפסת עם שולחן ארוך ועצי זית מול הרי הגליל" loading="lazy" width="2400" height="1340">
+        <span class="g__cap" data-i18n="g2.label"><strong>המרפסת</strong>שולחן ארוך מול השקיעה</span>
+      </button>
+      <button class="g reveal" style="--d:.16s" data-full="assets/cellar.webp" data-cap="המרתף · טעימות יין לקבוצות קטנות" data-i18n-attr="data-cap:g3.cap">
+        <img src="assets/cellar.webp" data-i18n-attr="alt:g3.alt" alt="מרתף יין מקומר עם חביות עץ" loading="lazy" width="2400" height="1340">
+        <span class="g__cap" data-i18n="g3.label"><strong>המרתף</strong>טעימות יין לקבוצות קטנות</span>
+      </button>
+      <button class="g g--wide reveal" style="--d:.24s" data-full="assets/garden.webp" data-cap="הגינה · סיור קטיף בשבת בבוקר" data-i18n-attr="data-cap:g4.cap">
+        <img src="assets/garden.webp" data-i18n-attr="alt:g4.alt" alt="טרסות גינה וכרם בזריחה" loading="lazy" width="2400" height="1340">
+        <span class="g__cap" data-i18n="g4.label"><strong>הגינה</strong>סיור קטיף בשבת בבוקר</span>
+      </button>
+    </div>
+
+    <div class="experiences">
+      <article class="exp reveal"><span class="exp__n">01</span><h3 data-i18n="e1.name">ארוחת השף</h3><p data-i18n="e1.desc">שבע מנות לפי הגינה, עם התאמת יין מהמרתף.</p><span class="exp__p" data-i18n="e1.price">380 ₪ לסועד</span></article>
+      <article class="exp reveal" style="--d:.08s"><span class="exp__n">02</span><h3 data-i18n="e2.name">בוקר בגינה</h3><p data-i18n="e2.desc">סיור קטיף עם השף, ואחריו ארוחת בוקר על המרפסת.</p><span class="exp__p" data-i18n="e2.price">220 ₪ לסועד</span></article>
+      <article class="exp reveal" style="--d:.16s"><span class="exp__n">03</span><h3 data-i18n="e3.name">אירוע פרטי</h3><p data-i18n="e3.desc">המקום כולו בשבילכם, עד 60 אורחים, תפריט בהתאמה אישית.</p><span class="exp__p" data-i18n="e3.price">בתיאום מראש</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Testimonials ===== -->
+<section class="voices section" data-i18n-attr="aria-label:voices.aria" aria-label="מה אומרים עלינו">
+  <div class="container">
+    <div class="voices__track" id="voices">
+      <figure class="voice is-active">
+        <blockquote data-i18n="r1.text">״אחת הארוחות שזוכרים שנים. הטלה מהתנור, האור על המרפסת, והתחושה שמישהו באמת חשב על כל פרט.״</blockquote>
+        <figcaption data-i18n="r1.by">נועה ל. · תל אביב</figcaption>
+      </figure>
+      <figure class="voice">
+        <blockquote data-i18n="r2.text">״באנו לארוחת צהריים ונשארנו עד השקיעה. השף יצא לספר לנו על כל מנה, והיין מהכרם הפתיע לטובה.״</blockquote>
+        <figcaption data-i18n="r2.by">אורי וגל · חיפה</figcaption>
+      </figure>
+      <figure class="voice">
+        <blockquote data-i18n="r3.text">״חגגנו פה יום הולדת שישים לאבא. סיור בגינה, ארוחה ארוכה, ובסוף עוגת הסולת. מושלם.״</blockquote>
+        <figcaption data-i18n="r3.by">מיכל ר. · ירושלים</figcaption>
+      </figure>
+    </div>
+    <div class="voices__dots" role="tablist" data-i18n-attr="aria-label:dots.aria" aria-label="בחירת המלצה">
+      <button data-i18n-attr="aria-label:dots.1" aria-label="המלצה 1" aria-selected="true"></button>
+      <button data-i18n-attr="aria-label:dots.2" aria-label="המלצה 2" aria-selected="false"></button>
+      <button data-i18n-attr="aria-label:dots.3" aria-label="המלצה 3" aria-selected="false"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Reservation ===== -->
+<section class="reserve section" id="reserve">
+  <div class="container reserve__grid">
+    <div class="reserve__intro">
+      <p class="eyebrow reveal" data-i18n="cta.book">הזמנת שולחן</p>
+      <h2 class="reveal" data-i18n="reserve.title">שמרו לכם<br>מקום ליד השולחן</h2>
+      <p class="reveal" data-i18n="reserve.p">אנחנו מקבלים הזמנות עד חודשיים מראש. לקבוצות של יותר משמונה, או לאירוע פרטי, דברו איתנו בטלפון.</p>
+      <ul class="reserve__info reveal">
+        <li data-i18n="hours.1"><strong>ימים ד׳–ה׳</strong>12:00–23:00</li>
+        <li data-i18n="hours.2"><strong>ימים ו׳–ש׳</strong>09:00–23:00</li>
+        <li data-i18n="hours.3"><strong>א׳–ג׳</strong>סגור, ימי קטיף</li>
+      </ul>
+    </div>
+
+    <form class="form reveal" id="reserveForm" novalidate>
+      <div class="form__row">
+        <label class="field">
+          <span data-i18n="f.date">תאריך</span>
+          <input type="date" name="date" id="fDate" required>
+          <em class="err" data-i18n="f.dateErr">בחרו תאריך (המסעדה פתוחה ד׳–ש׳)</em>
+        </label>
+        <label class="field">
+          <span data-i18n="f.time">שעה</span>
+          <select name="time" required>
+            <option value="" data-i18n="f.timePick">בחרו שעה</option>
+            <option>12:30</option><option>13:30</option><option>14:30</option>
+            <option>18:30</option><option>19:30</option><option>20:30</option><option>21:30</option>
+          </select>
+          <em class="err" data-i18n="f.timePick">בחרו שעה</em>
+        </label>
+      </div>
+
+      <fieldset class="field guests">
+        <legend data-i18n="f.guests">מספר סועדים</legend>
+        <div class="stepper">
+          <button type="button" data-step="-1" data-i18n-attr="aria-label:f.less" aria-label="פחות סועדים">−</button>
+          <output id="guestsOut" aria-live="polite">2</output>
+          <button type="button" data-step="1" data-i18n-attr="aria-label:f.more" aria-label="יותר סועדים">+</button>
+        </div>
+        <input type="hidden" name="guests" id="guests" value="2">
+      </fieldset>
+
+      <div class="form__row">
+        <label class="field">
+          <span data-i18n="f.name">שם מלא</span>
+          <input type="text" name="name" autocomplete="name" required minlength="2">
+          <em class="err" data-i18n="f.nameErr">איך נקרא לכם?</em>
+        </label>
+        <label class="field">
+          <span data-i18n="f.phone">טלפון</span>
+          <input type="tel" name="phone" autocomplete="tel" required pattern="0[0-9\-\s]{8,11}" dir="ltr">
+          <em class="err" data-i18n="f.phoneErr">מספר טלפון ישראלי, למשל 050-0000000</em>
+        </label>
+      </div>
+
+      <label class="field">
+        <span data-i18n="f.notes">משהו שכדאי שנדע? <small>(לא חובה)</small></span>
+        <textarea name="notes" rows="3" data-i18n-attr="placeholder:f.notesPh" placeholder="אלרגיות, יום הולדת, כיסא תינוק…"></textarea>
+      </label>
+
+      <button type="submit" class="btn btn--block" data-i18n="f.submit">שליחת בקשה להזמנה</button>
+      <p class="form__fine" data-i18n="f.fine">זה אתר לדוגמה, ולכן הטופס לא שולח שום מידע לשום מקום.</p>
+
+      <div class="form__done" id="formDone" hidden>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3><span data-i18n="f.thanks">תודה,</span> <span id="doneName"></span><span data-i18n="f.bang">!</span></h3>
+        <p id="doneText"></p>
+        <button type="button" class="btn btn--ghost-dark" id="formAgain" data-i18n="f.again">הזמנה נוספת</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="footer" id="visit">
+  <div class="container footer__grid">
+    <div>
+      <a href="#top" class="logo logo--lg">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 8c-5 6-5 12 0 24 5-12 5-18 0-24z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 12v18" stroke="currentColor" stroke-width="1"/></svg>
+        <span data-i18n="brand">גורן</span>
+      </a>
+      <p class="footer__tag" data-i18n="footer.tag">מטבח גלילי · גינה · כרם</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.howH">איך מגיעים</h4>
+      <p data-i18n="footer.how">דרך הכרמים 4<br>גליל עליון<br>חניה חופשית בכניסה</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.hoursH">שעות</h4>
+      <p data-i18n="footer.hours">ד׳–ה׳ · 12:00–23:00<br>ו׳–ש׳ · 09:00–23:00<br>א׳–ג׳ · סגור</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.talkH">דברו איתנו</h4>
+      <p><a href="tel:+97240000000" dir="ltr">04-000-0000</a><br><a href="mailto:hello@goren.example">hello@goren.example</a></p>
+      <div class="social">
+        <a href="#" data-i18n-attr="aria-label:social.ig" aria-label="אינסטגרם"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a>
+        <a href="#" data-i18n-attr="aria-label:social.fb" aria-label="פייסבוק"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+        <a href="#" data-i18n-attr="aria-label:social.wa" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 8.5c0 3 2.500 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__base">
+    <p data-i18n="footer.base">© 2026 גורן. אתר לדוגמה בלבד: העסק, השמות והמחירים דמיוניים. התמונות והווידאו נוצרו ב-ImagineArt.</p>
+    <a href="#top" data-i18n="footer.top">חזרה למעלה ↑</a>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-attr="aria-label:lb.aria" aria-label="תמונה מוגדלת" hidden>
+  <button class="lightbox__close" data-i18n-attr="aria-label:lb.close" aria-label="סגירה">×</button>
+  <button class="lightbox__nav lightbox__prev" data-i18n-attr="aria-label:lb.prev" aria-label="התמונה הקודמת">›</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lightbox__nav lightbox__next" data-i18n-attr="aria-label:lb.next" aria-label="התמונה הבאה">‹</button>
+</div>
+
+<a href="#reserve" class="fab" data-i18n="cta.book" data-i18n-attr="aria-label:cta.book" aria-label="הזמנת שולחן">הזמנת שולחן</a>
+
+<script src="i18n.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
